@@ -79,3 +79,7 @@ jobs:
       - name: Test 2 — named-checkzone
         run: |
           docker run --rm --pull always $IMAGE_NAME /bin/bash -c "named-checkzone neumann.pl /etc/bind/db.neumann.pl"
+          
+      - name: Wylogowanie z Docker Hub
+        if: always()
+        run: docker logout
